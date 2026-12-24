@@ -1,0 +1,707 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(ellipse at 80% -10%, #24384a, transparent 62%), #191c22;
+        color: #f6f7fa;
+        font:
+          14px/1.45 "Segoe UI Variable Text",
+          "Segoe UI",
+          sans-serif;
+        color-scheme: dark;
+        user-select: none;
+        --mint: #85e7d2;
+        --line: #ffffff16;
+        --soft: #b7c1ce;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        border: 1px solid var(--line);
+        background: #ffffff0c;
+        border-radius: 6px;
+        padding: 8px 13px;
+        min-width: 0;
+      }
+      button {
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        transition: background 0.12s;
+      }
+      button:hover,
+      select:hover {
+        background: #ffffff19;
+      }
+      button:active {
+        transform: scale(0.98);
+      }
+      button:focus-visible,
+      input:focus,
+      select:focus {
+        outline: 2px solid var(--mint);
+        outline-offset: 1px;
+      }
+      i {
+        font:
+          17px "Segoe Fluent Icons",
+          "Segoe MDL2 Assets";
+        font-style: normal;
+        flex: none;
+      }
+      header,
+      nav,
+      .row,
+      form,
+      .flex,
+      .between {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .between {
+        justify-content: space-between;
+      }
+      header {
+        height: 36px;
+        padding-left: 13px;
+        font-size: 12px;
+        gap: 4px;
+      }
+      header button {
+        height: 36px;
+        width: 42px;
+        border: 0;
+        background: none;
+        border-radius: 0;
+      }
+      header i {
+        font-size: 13px;
+      }
+      .exit:hover {
+        background: #c42b1c;
+      }
+      .logo {
+        background: linear-gradient(140deg, #425a82, #10172b);
+        padding: 3px;
+        border-radius: 5px;
+        width: 20px;
+        height: 20px;
+        display: grid;
+        grid-template-columns: 5px 1fr;
+        gap: 2px;
+        margin-right: 5px;
+      }
+      .logo b {
+        border-radius: 2px;
+        background: #91aaff;
+      }
+      .logo b:first-child {
+        grid-row: span 2;
+        background: #72ead2;
+      }
+      nav {
+        height: 42px;
+        padding: 3px 9px 5px;
+        gap: 3px;
+        border-bottom: 1px solid var(--line);
+      }
+      nav button,
+      .flat {
+        background: none;
+        border: 0;
+        padding: 7px 10px;
+        white-space: nowrap;
+      }
+      nav button {
+        height: 33px;
+        font-size: 13px;
+        position: relative;
+        flex: none;
+      }
+      .on {
+        background: #ffffff10;
+      }
+      .on:after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        width: 20px;
+        height: 3px;
+        border-radius: 5px;
+        background: var(--mint);
+      }
+      .grow {
+        flex: 1;
+        min-width: 0;
+      }
+      .clip {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .tabs {
+        display: flex;
+        overflow: auto;
+        scrollbar-width: none;
+        gap: 3px;
+      }
+      .tabs button {
+        max-width: 170px;
+      }
+      main {
+        height: calc(100vh - 78px);
+        overflow: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #ffffff36 transparent;
+      }
+      article {
+        max-width: 760px;
+        margin: auto;
+        padding: clamp(16px, 5vw, 40px);
+        padding-top: 30px;
+      }
+      h1 {
+        font:
+          600 29px/1.24 "Segoe UI Variable Display",
+          "Segoe UI";
+        margin: 0 0 20px;
+        letter-spacing: -0.6px;
+      }
+      h2 {
+        font-size: 15px;
+        margin: 28px 0 10px;
+        font-weight: 600;
+      }
+      h3 {
+        font-size: 19px;
+        margin: 0 0 5px;
+        font-weight: 600;
+      }
+      p {
+        margin: 3px 0;
+        color: var(--soft);
+        font-size: 13px;
+      }
+      small {
+        color: var(--soft);
+        font-size: 12px;
+      }
+      .card,
+      .row,
+      .hero {
+        background: #ffffff09;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        overflow: hidden;
+      }
+      .row {
+        width: 100%;
+        text-align: left;
+        padding: 16px;
+        gap: 16px;
+        justify-content: flex-start;
+        margin-bottom: 4px;
+        min-height: 64px;
+      }
+      .row > i:first-child {
+        width: 22px;
+        text-align: center;
+        font-size: 19px;
+      }
+      .row > i:last-child {
+        font-size: 13px;
+      }
+      .hero {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        padding: 28px;
+        background:
+          radial-gradient(circle at 85% 20%, #406d813d, transparent 56%),
+          linear-gradient(115deg, #233137, #253046);
+        position: relative;
+      }
+      .hero p {
+        max-width: 310px;
+        margin: 7px 0 19px;
+        line-height: 1.55;
+      }
+      .primary {
+        background: var(--mint);
+        color: #112c29;
+        font-weight: 600;
+        border-color: transparent;
+      }
+      .primary:hover {
+        background: #a4f4e2;
+      }
+      .art {
+        width: 36%;
+        max-width: 200px;
+        flex: none;
+        filter: drop-shadow(0 10px 12px #0003);
+      }
+      form {
+        background: #10141988;
+        border: 1px solid var(--line);
+        padding: 6px 7px 6px 15px;
+        border-radius: 7px;
+      }
+      form:focus-within {
+        border-bottom: 2px solid var(--mint);
+      }
+      form input {
+        padding: 5px 0;
+        border: 0;
+        background: none;
+        flex: 1;
+        outline: none !important;
+      }
+      input::placeholder {
+        color: #aeb7c5;
+      }
+      kbd {
+        font: 12px "Segoe UI";
+        border: 1px solid #ffffff2b;
+        border-bottom-width: 2px;
+        background: #ffffff09;
+        padding: 2px 7px;
+        border-radius: 4px;
+      }
+      .accent {
+        color: var(--mint);
+      }
+      .pill {
+        background: #83e7d217;
+        color: var(--mint);
+        font-size: 12px;
+        padding: 4px 10px;
+        border-radius: 20px;
+      }
+      .card {
+        padding: 18px;
+      }
+      .options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+        gap: 7px;
+        margin: 9px 0 18px;
+      }
+      .option {
+        flex-direction: column;
+        gap: 4px;
+        padding: 13px 5px;
+      }
+      .picked {
+        background: #79e9ce12;
+        border-color: var(--mint);
+        color: var(--mint);
+      }
+      .screen {
+        width: 66px;
+        height: 41px;
+        border: 2px solid #aab8c6;
+        border-radius: 5px;
+        padding: 3px;
+        display: flex;
+        margin: 3px auto 6px;
+      }
+      .screen b {
+        display: block;
+        width: 30%;
+        background: #9ca9bd;
+        border-radius: 2px;
+      }
+      .picked .screen {
+        border-color: var(--mint);
+      }
+      .picked .screen b {
+        background: var(--mint);
+      }
+      .switch {
+        width: 42px;
+        height: 22px;
+        padding: 3px;
+        border: 1px solid #b8bec7;
+        border-radius: 18px;
+        display: flex;
+        flex: none;
+        justify-content: flex-start;
+      }
+      .switch:before {
+        content: "";
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #dce3ec;
+      }
+      .yes {
+        background: var(--mint);
+        border-color: var(--mint);
+        justify-content: flex-end;
+      }
+      .yes:before {
+        background: #172529;
+      }
+      select,
+      option {
+        background: #303740;
+      }
+      select {
+        width: 100%;
+        margin: 8px 0 14px;
+      }
+      .foot {
+        position: sticky;
+        bottom: 0;
+        background: #20252ef7;
+        border-top: 1px solid var(--line);
+        padding: 12px 5%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+      summary {
+        cursor: pointer;
+      }
+      details .between {
+        margin-top: 14px;
+        flex-wrap: wrap;
+      }
+      .notice {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #303d48;
+        border: 1px solid #657889;
+        border-radius: 8px;
+        padding: 12px 18px;
+        box-shadow: 0 4px 16px #0004;
+        max-width: 94%;
+        width: max-content;
+        z-index: 5;
+      }
+      @media (max-width: 510px) {
+        .art {
+          display: none;
+        }
+        .hero,
+        .card,
+        .row {
+          padding: 14px;
+        }
+        .row {
+          gap: 10px;
+        }
+        .optional {
+          display: none;
+        }
+        article {
+          padding-top: 20px;
+        }
+        nav {
+          gap: 0;
+          padding-inline: 3px;
+        }
+        nav button {
+          padding-inline: 8px;
+        }
+        .foot {
+          flex-wrap: wrap;
+        }
+      }
+      @media (max-width: 355px) {
+        .hide {
+          display: none;
+        }
+        article {
+          padding-inline: 10px;
+        }
+        .row > i:first-child {
+          display: none;
+        }
+        .foot small {
+          display: none;
+        }
+        form {
+          gap: 4px;
+          padding-left: 8px;
+        }
+        form button {
+          padding: 8px;
+        }
+        .hero {
+          padding: 12px;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        .options {
+          grid-template-columns: 1fr 1fr;
+        }
+        header {
+          padding-left: 6px;
+        }
+        header button {
+          width: 32px;
+        }
+      }
+      /* Keep this single row aligned with ToolbarHeight in Interface.cs. */
+      body.compact header,
+      body.compact nav .hide,
+      body.compact main {
+        display: none;
+      }
+      body.compact nav {
+        height: 32px;
+        padding: 0 4px;
+        gap: 1px;
+      }
+      body.compact nav button {
+        height: 28px;
+        padding: 0 7px;
+        min-width: 26px;
+      }
+      body.compact nav i {
+        font-size: 14px;
+      }
+      body.compact nav .tabs button {
+        padding: 0 9px;
+        font-size: 12px;
+      }
+      body.compact nav .tabs {
+        flex: 1;
+        min-width: 25px;
+      }
+      @media (max-width: 360px) {
+        body.compact nav button {
+          min-width: 21px;
+          padding: 0 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="logo"><b></b><b></b><b></b></span><span class="grow clip">WindowShelf</span
+      ><button title="Pause to tray" onclick="send('pause')"><i>&#xe921;</i></button
+      ><button title="Close and release windows" class="exit" onclick="send('exit')">
+        <i>&#xe8bb;</i>
+      </button>
+    </header>
+    <nav></nav>
+    <main></main>
+    <div id="message" role="status" hidden class="notice"></div>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        send = (cmd, data = "") => chrome.webview.postMessage(JSON.stringify({ cmd, data })),
+        icon = (n) => "<i>&#x" + n + ";</i>",
+        esc = (t) =>
+          String(t)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;");
+      let state,
+        draft,
+        timeout,
+        last = "",
+        source = "";
+      function notify(t) {
+        clearTimeout(timeout);
+        message.textContent = t;
+        message.hidden = false;
+        timeout = setTimeout(() => (message.hidden = true), 3000);
+      }
+      function btn(i, t, a, on = false) {
+        return (
+          '<button title="' +
+          t +
+          '" class="' +
+          (on ? "on" : "") +
+          '" onclick="' +
+          a +
+          '">' +
+          icon(i) +
+          '<span class="hide">' +
+          t +
+          "</span></button>"
+        );
+      }
+      function row(i, t, d, a, end = icon("e76c")) {
+        return (
+          '<button class="row" onclick="' +
+          a +
+          '">' +
+          icon(i) +
+          '<div class="grow"><div class="clip">' +
+          esc(t) +
+          "</div><p>" +
+          esc(d) +
+          "</p></div>" +
+          end +
+          "</button>"
+        );
+      }
+      const art =
+        '<svg viewBox="0 0 200 158" class="art"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#5772ac"/><stop offset="1" stop-color="#353c66"/></linearGradient></defs><path d="M83 115h34l5 23H78z" fill="#8a9ab8"/><rect x="60" y="137" width="80" height="6" rx="3" fill="#c0cfe9"/><rect x="5" y="19" width="190" height="104" rx="9" fill="#131c2f" stroke="#a4bad8" stroke-width="2"/><rect x="13" y="27" width="174" height="88" rx="4" fill="url(#bg)"/><path d="M70 115q25-86 117-70v70" fill="#7d9bea"/><path d="M90 115q76-20 97-52v52" fill="#5366c8"/><rect x="13" y="27" width="51" height="88" rx="4" fill="#88edda"/><path stroke="#347b82" stroke-width="4" stroke-linecap="round" d="M23 38h17m-17 9h30"/><rect x="21" y="59" width="35" height="21" rx="3" fill="#4abcae"/><rect x="21" y="86" width="35" height="20" rx="3" fill="#59cdbd"/></svg>';
+      function render(s) {
+        state = s;
+        let p = s.view;
+        document.body.classList.toggle("compact", p == "web" || p == "app");
+        $("nav").innerHTML =
+          btn("e80f", "Home", "send('home')", p == "home") +
+          (s.url ? btn("e774", "Web", "send('web')", p == "web") : "") +
+          '<div class="tabs grow">' +
+          s.tabs
+            .map(
+              (t, i) =>
+                '<button title="' +
+                esc(t) +
+                '" class="' +
+                (i == s.index ? "on" : "") +
+                "\" onclick=\"send('slot'," +
+                i +
+                ')"><span class="clip">' +
+                esc(t) +
+                "</span></button>",
+            )
+            .join("") +
+          "</div>" +
+          (p == "app" ? btn("e8a7", "Release", "send('release')") : "") +
+          btn("e710", "Add", "send('pick')", p == "pick") +
+          btn("e713", "Settings", "send('settings')", p == "settings");
+        if (p == "app" || p == "web")
+          $("nav").insertAdjacentHTML(
+            "beforeend",
+            btn("e921", "Pause", "send('pause')") +
+              '<button title="Close and release windows" class="exit" onclick="send(\'exit\')">' +
+              icon("e8bb") +
+              "</button>",
+          );
+        $(".tabs .on")?.scrollIntoView({ block: "nearest" });
+        if (last == p && p == "settings") return;
+        if (last != p) $("main").scrollTop = 0;
+        last = p;
+        if (p == "settings") {
+          draft = { ...s };
+          settings();
+          return;
+        }
+        if (p == "pick") {
+          $("main").innerHTML =
+            '<article><h1>Add a window</h1><form onsubmit="return false">' +
+            icon("e721") +
+            '<input aria-label="Search windows" placeholder="Search open windows" oninput="filter(this.value)"></form><div class="between"><h2>Available windows</h2><button class="flat" onclick="send(\'pick\')" title="Refresh">' +
+            icon("e72c") +
+            ' Refresh</button></div><div id="list"></div><p>Only visible, resizable windows can be added. To add one browser tab, drag it into a separate window first.</p></article>';
+          filter("");
+          $("input").focus();
+          return;
+        }
+        if (p != "home") {
+          $("main").innerHTML = "";
+          return;
+        }
+        let text = $("#url")?.value ?? s.url;
+        $("main").innerHTML =
+          `<article><div class="between"><h1>Home</h1><span class="pill" style="margin-bottom:16px">${s.mode == "Custom width" ? s.width + " px" : s.mode} · ${s.side ? "Right" : "Left"} edge</span></div>
+ <div class="hero"><div class="grow"><h3>${s.tabs.length ? "Add another window" : "Dock your first window"}</h3><p>${s.drag ? "Drag a window here by its title bar or choose an open app." : "Choose an open app to keep it beside your work."}</p><button class="primary" onclick="send('pick')">${icon("e710")} Add window</button></div>${art}</div>
+ ${s.tabs.length ? "<h2>Docked windows</h2>" + s.tabs.map((t, i) => row("e8a7", t, "Switch to window", "send('slot'," + i + ")")).join("") : ""}
+ <h2>Open a website</h2><form onsubmit="send('url',$('#url').value);return false">${icon("e774")}<input id="url" required aria-label="Web address" placeholder="Website or localhost:3000" value="${esc(text)}" onfocus="this.select()"><button class="primary">Open</button></form>
+ <button class="flat accent" style="margin-top:6px" onclick="send('file')">${icon("e8e5")} Browse HTML files</button>
+ <h2>Dock layout</h2>${row("e7f4", s.displays[s.screen].name, s.width + " × " + s.height + " px  ·  " + (s.side ? "Right" : "Left") + " edge", "send('settings')")}
+ ${s.waiting ? row("e72c", "Reconnect windows", s.waiting + " saved windows waiting", "send('retry')") : ""}
+ <h2>Quick tips</h2><div class="card"><div class="flex">${icon("e8ab")}<strong>Dock a single browser tab</strong></div><p style="margin:9px 0">Pull your tab out of the browser to make a separate window. Then add it here to keep your existing sign-in.</p>${s.keys ? '<hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><div class="between">Dock the active window <kbd>Ctrl + Alt + D</kbd></div>' : ""}</div></article>`;
+      }
+      function filter(q) {
+        $("#list").innerHTML =
+          state.windows
+            .map((w, i) =>
+              w.title.toLowerCase().includes(q.toLowerCase())
+                ? row("e8a7", w.title, w.app, "send('attach'," + i + ")", icon("e710"))
+                : "",
+            )
+            .join("") || "<p>No matching windows. Open an app and choose Refresh.</p>";
+      }
+      function settings() {
+        let d = draft;
+        $("main").innerHTML =
+          `<article><h1>Settings</h1><h2>Layout</h2><div class="card"><label for="display">Display</label><select id="display" onchange="draft.screen=+this.value;preview()">${d.displays.map((v, i) => "<option " + (i == d.screen ? "selected" : "") + ' value="' + i + '">' + esc(v.name) + "</option>").join("")}</select>
+ Dock position<div class="options">${["Left", "Right"].map((v, i) => '<button class="option" id="edge' + i + '" onclick="draft.side=' + i + ';preview()"><span class="screen" style="justify-content:' + (i ? "end" : "start") + '"><b></b></span>' + v + " edge</button>").join("")}</div>
+ <label for="ratio">Panel size</label><select id="ratio" onchange="draft.mode=this.value;preview()">${["9:16", "10:16", "2:3", "3:4", "1:1", "Custom width"].map((v, i) => "<option " + (v == d.mode ? "selected" : "") + ' value="' + v + '">' + ["9:16   ·   Portrait", "10:16   ·   Wide portrait", "2:3   ·   Medium", "3:4   ·   Wide", "1:1   ·   Square", "Custom width in pixels"][i] + "</option>").join("")}</select>
+ <div id="custom"><div class="between"><input type="range" min="350" class="grow" oninput="draft.custom=+this.value;preview()"><input aria-label="Width in pixels" type="number" style="width:94px" onchange="draft.custom=+this.value;preview()"> px</div></div><small id="size"></small></div>
+ <h2>Startup and behavior</h2>${toggle("startup", "e7e8", "Launch at sign-in", "Start WindowShelf with Windows.")}${toggle("remember", "e81c", "Restore workspace", "Reconnect matching windows and remember the web address.")}${toggle("drag", "e7c9", "Drag to dock", "Drop a window anywhere on the panel.")}
+ <h2>Keyboard</h2>${toggle("keys", "e765", "Keyboard shortcuts", "Use shortcuts while working in other apps.")}
+ <details class="card"><summary>View shortcuts</summary>${[
+   ["Switch tabs", "← / →"],
+   ["Dock active window", "D"],
+   ["Pause or resume", "Space"],
+   ["Open settings", ","],
+ ]
+   .map(([t, k]) => '<div class="between">' + t + "<kbd>Ctrl + Alt + " + k + "</kbd></div>")
+   .join("")}</details>
+ ${d.missing ? "<p>" + d.missing + " shortcuts are already in use.</p>" : ""}
+ ${d.waiting ? "<h2>Saved windows</h2><button onclick=\"send('clear')\">Forget unmatched windows (" + d.waiting + ")</button>" : ""}
+ </article><div class="foot"><small class="grow" id="estimate"></small><button onclick="send('back')">Cancel</button><button class="primary" onclick="save()">Apply</button></div>`;
+        preview();
+      }
+      function toggle(k, i, t, d) {
+        return row(
+          i,
+          t,
+          d,
+          "draft." + k + "=!draft." + k + ";preview()",
+          '<span role="switch" aria-label="' + t + '" id="' + k + '" class="switch"></span>',
+        );
+      }
+      function preview() {
+        let d = draft,
+          v = d.displays[d.screen],
+          max = Math.floor(v.w * 0.7);
+        for (let k of ["startup", "remember", "drag", "keys"]) {
+          $("#" + k).classList.toggle("yes", d[k]);
+          $("#" + k).setAttribute("aria-checked", d[k]);
+        }
+        for (let i = 0; i < 2; i++) $("#edge" + i).classList.toggle("picked", i == d.side);
+        $("#custom").hidden = d.mode != "Custom width";
+        d.custom = Math.max(350, Math.min(max, d.custom));
+        document.querySelectorAll("#custom input").forEach((el) => {
+          el.max = max;
+          el.value = d.custom;
+        });
+        let [x, y] = d.mode == "Custom width" ? [9, 16] : d.mode.split(":").map(Number),
+          h = Math.floor((v.h - d.toolbar) / y) * y,
+          w = Math.max(350, Math.min(max, d.mode == "Custom width" ? d.custom : (h * x) / y));
+        $("#size").textContent = "Remaining desktop width  ·  " + (v.w - w) + " px";
+        $("#estimate").textContent = w + " × " + h + " px";
+      }
+      function save() {
+        let { screen, side, mode, custom, startup, remember, drag, keys } = draft;
+        send("apply", { screen, side, mode, custom, startup, remember, drag, keys });
+      }
+      chrome.webview.addEventListener("message", (e) => {
+        if (e.data.toast) notify(e.data.toast);
+        else render(e.data);
+      });
+      document.onkeydown = (e) => {
+        if (e.key == "Escape") send("back");
+      };
+      send("ready");
+    </script>
+  </body>
+</html>

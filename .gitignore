@@ -1,0 +1,17 @@
+bin/
+obj/
+.vs/
+.vscode/
+artifacts/
+*.user
+*.suo
+*.zip
+*.pdb
+*.exe
+*.dll
+*.log
+.env*
+Profile/
+Interface/
+settings.xml*
+*.WebView2/
