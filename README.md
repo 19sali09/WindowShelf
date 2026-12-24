@@ -1,57 +1,50 @@
 # WindowShelf
 
-I wanted to try out a 9:16 dashboard before getting a separate monitor for it. I had plenty of room on my 32-inch screen, and I wanted the dashboard to stay visible even with my editor maximized.
+I wanted to see how a dashboard would look on a vertical monitor before I bought one. I've got a 32" 4K screen, so I figured I could use a bit of it for a 9:16 preview. The part I couldn't get right with Windows Snap was keeping that space free whenever I maximised my editor.
 
-So I made WindowShelf. It reserves a strip down one side of the screen. When you maximize a window, it fills the space that's left.
+WindowShelf tells Windows to leave one side of the screen alone. You pick the monitor and how much space to give it.
 
-Originally that strip was just for the dashboard. Then I wanted to keep a Claude tab there too, so I added a way to dock regular windows and switch between them from a thin bar at the top.
+I ended up wanting Claude there as well. That's why you can drag in a regular window and switch between apps using the little bar at the top.
 
-**[Download WindowShelf for Windows x64](https://github.com/19sali09/WindowShelf/releases/latest)**
-
-Grab the ZIP ending in `win-x64.zip`, extract the whole folder and run `WindowShelf.exe`. There's no installer.
+[Download for Windows x64](https://github.com/19sali09/WindowShelf/releases/latest) · Extract the ZIP and run `WindowShelf.exe`. Keep the DLLs next to it.
 
 <p>
   <img src="docs/home.png" width="42%" alt="WindowShelf home screen with Add window and a website address field">
   <img src="docs/settings.png" width="42%" alt="Choosing a monitor, screen edge and aspect ratio">
 </p>
 
-## Try it
+## How I use it
 
-Drag a window onto the shelf, then maximize something else. You can also click **Add** to pick from your open windows.
+For Claude, I pull the tab out of Chrome so it's in its own window, then press `Ctrl + Alt + D`. That keeps me signed in and leaves the rest of my tabs where they are.
 
-For a single Chrome tab, drag it out of Chrome first so it gets its own window. Press **Ctrl + Alt + D** with that window active. That way you stay signed in and your other tabs stay where they are.
+For the dashboard, I put the dev server address in Home (`localhost:3000` for example) and pick 9:16 in Settings. If an app won't fit, you can set the width in pixels instead.
 
-For a local project, type `localhost:3000` (or whatever port you're using) into **Home**. In **Settings** you can pick a monitor, switch sides or set the width in pixels.
-
-## Shortcuts
-
-| Keys | Action |
+| Shortcut | What it does |
 | --- | --- |
 | Ctrl + Alt + D | Dock the active window |
-| Ctrl + Alt + ← or → | Switch tabs |
-| Ctrl + Alt + Space | Pause or resume the shelf |
+| Ctrl + Alt + Left or Right | Switch tabs |
+| Ctrl + Alt + Space | Get the full screen back or bring the shelf back |
 | Ctrl + Alt + comma | Open settings |
 
-**Release** puts one window back. Closing WindowShelf puts them all back. If you minimized it, double-click the tray icon to bring it back.
-
-## A few things to know
-
-Some apps only shrink so far. If one sticks out, try a wider shelf. Full-screen games can cover it too.
-
-WindowShelf can reconnect to windows you already have open. It can't reopen closed browser tabs. The built-in browser has its own sign-in, and restoring your workspace saves the last address locally in plain text.
-
-If something looks off on your setup, [open an issue](https://github.com/19sali09/WindowShelf/issues/new) and tell me which app you tried, your screen resolution and your Windows scaling.
+Click Release to put one window back where it was. Closing WindowShelf puts them all back.
 
 <details>
-<summary>Requirements, local files and building from source</summary>
+<summary>Setup and a couple of quirks</summary>
 
-You'll need 64-bit Windows 10 (1703 or later) or Windows 11, .NET Framework 4.8 and the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). The executable is unsigned.
+You'll need 64-bit Windows 10 (1703 or later) or Windows 11, .NET Framework 4.8 and the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). The app is unsigned.
 
-Settings and browser data live in `%LOCALAPPDATA%\WindowShelf`. Turn off **Launch at sign-in** before moving or removing the folder you extracted.
+Full-screen games can cover the shelf. Restore workspace looks for windows that are already open, so it can't bring back a browser tab you've closed.
 
-## Build and test
+The built-in browser has its own sign-in. With Restore workspace on, the last address you entered is saved in plain text under `%LOCALAPPDATA%\WindowShelf`. Turn off Launch at sign-in before moving the app folder.
 
-Use Windows x64, a .NET SDK (tested with 9), and the .NET Framework 4.8 Developer Pack. The WebView2 SDK version is locked in source control.
+If a window ends up in the wrong place, [let me know](https://github.com/19sali09/WindowShelf/issues/new) which app it was and what resolution and scaling you're using.
+
+</details>
+
+<details>
+<summary>Building it yourself</summary>
+
+I used the .NET 9 SDK and the .NET Framework 4.8 Developer Pack on Windows. From the repo folder, run the following in PowerShell.
 
 ```powershell
 dotnet restore src --locked-mode
@@ -60,6 +53,6 @@ dotnet build src -c Release --no-restore
 .\Package.ps1
 ```
 
-The smoke test opens a temporary WebView2 window and checks the picker, settings and toolbar height. It uses a separate temporary profile and leaves the desktop work area alone. Packaging writes a portable ZIP under `artifacts`.
+The test opens a temporary window. The ZIP goes in `artifacts`.
 
 </details>
